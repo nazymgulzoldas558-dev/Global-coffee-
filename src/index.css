@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-script: "Great Vibes", cursive;
+  --color-void: #0B0806;
+  --color-deep: #130E0A;
+  --color-card: #19120D;
+  --color-card-hover: #221811;
+  --color-gold: #DFB471;
+  --color-gold-bright: #F0CA86;
+  --color-ink: #F7EFE4;
+  --color-ink-muted: #C4B3A0;
+  --color-ink-dark: #140E0A;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #0B0806;
+    color: #F7EFE4;
+    font-family: "Manrope", system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: #0B0806;
+    color: #F7EFE4;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid #DFB471;
+      outline-offset: 2px;
+    }
+  }
+}
+
+.ornament-strip {
+  height: 22px;
+  width: 100%;
+  background-color: #16100B;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='22' viewBox='0 0 64 22'%3E%3Cpath d='M0 11 C8 2, 16 2, 24 11 C28 15, 36 15, 40 11 C48 2, 56 2, 64 11' fill='none' stroke='%23DFB471' stroke-width='1.5' stroke-opacity='0.65'/%3E%3Ccircle cx='32' cy='11' r='2.5' fill='%23DFB471' fill-opacity='0.75'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  border-top: 1px solid rgba(223, 180, 113, 0.28);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

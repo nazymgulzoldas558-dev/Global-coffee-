@@ -1,0 +1,1187 @@
+<!DOCTYPE html><html lang="kk"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Global Coffee — Dark Luxury Landing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&amp;family=Great+Vibes&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-void: #0B0806;
+      --bg-deep: #130E0A;
+      --bg-card: #19120D;
+      --bg-card-hover: #221811;
+      --gold: #DFB471;
+      --gold-bright: #F0CA86;
+      --gold-dim: rgba(223, 180, 113, 0.28);
+      --gold-soft: rgba(223, 180, 113, 0.12);
+      --ink: #F7EFE4;
+      --ink-muted: #C4B3A0;
+      --ink-dark: #140E0A;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-void);
+      color: var(--ink);
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 8, 6, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--gold-dim);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 78px;
+    }
+    .brand-emblem {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .brand-emblem svg {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+    .brand-wordmark {
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 16px;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+    }
+    .brand-wordmark span {
+      display: block;
+      color: var(--gold);
+      font-size: 12px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-top: 2px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      padding: 8px 4px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-dim);
+      background: rgba(25, 18, 13, 0.7);
+      color: var(--gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .icon-btn:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(25, 18, 13, 0.85);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+      min-height: 44px;
+    }
+    .lang-btn {
+      min-height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .lang-btn:hover {
+      color: var(--ink);
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--ink-dark);
+    }
+
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: var(--ink-dark);
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      box-shadow: 0 8px 24px rgba(223, 180, 113, 0.22);
+    }
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold);
+      background: rgba(19, 14, 10, 0.72);
+      color: var(--gold-bright);
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .btn-outline-gold:hover {
+      background: var(--gold-soft);
+    }
+
+    .cart-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--ink-dark);
+      color: var(--gold-bright);
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero Section with Full-Bleed Video */
+    .hero {
+      position: relative;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      padding: 72px 0 80px;
+      overflow: hidden;
+      background: #0B0806;
+    }
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        90deg,
+        rgba(11, 8, 6, 0.92) 0%,
+        rgba(11, 8, 6, 0.76) 44%,
+        rgba(11, 8, 6, 0.34) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(11, 8, 6, 0.35) 0%,
+        rgba(11, 8, 6, 0) 35%,
+        rgba(11, 8, 6, 0.95) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+    .hero-title {
+      font-family: 'Manrope', sans-serif;
+      font-weight: 800;
+      font-size: clamp(46px, 6vw, 72px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .hero-title .gold-line {
+      display: block;
+      color: var(--gold);
+      margin-top: 4px;
+    }
+    .hero-script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(30px, 3.6vw, 42px);
+      color: var(--gold-bright);
+      margin-top: 10px;
+      line-height: 1.15;
+    }
+    .hero-desc {
+      margin-top: 16px;
+      font-size: 16px;
+      color: var(--ink-muted);
+      max-width: 460px;
+      line-height: 1.6;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    /* 4-Column Feature Strip */
+    .features-wrap {
+      position: relative;
+      z-index: 5;
+      margin-top: -36px;
+      margin-bottom: 56px;
+    }
+    .features-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: rgba(22, 16, 11, 0.94);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    .feature-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 24px 16px;
+      position: relative;
+    }
+    .feature-item:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 20%;
+      bottom: 20%;
+      width: 1px;
+      background: var(--gold-dim);
+    }
+    .feature-item svg {
+      width: 30px;
+      height: 30px;
+      color: var(--gold);
+    }
+    .feature-item span {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Section Headers */
+    .section {
+      padding: 44px 0;
+    }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .section-title {
+      font-family: 'Fraunces', serif;
+      font-weight: 700;
+      font-size: clamp(28px, 3.2vw, 38px);
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .section-sub {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    /* 6-Card Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 16px;
+    }
+    .menu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+    .menu-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      background: var(--bg-card-hover);
+    }
+    .menu-card-img {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      object-fit: cover;
+    }
+    .menu-card-body {
+      padding: 14px 12px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .menu-card-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .menu-card-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr 0.65fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .about-photo-wrap {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--gold-dim);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+    }
+    .about-photo-wrap img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+    .about-copy p {
+      color: var(--ink-muted);
+      font-size: 15px;
+      line-height: 1.7;
+      margin: 14px 0 22px;
+    }
+    .about-script-callout {
+      font-family: 'Great Vibes', cursive;
+      font-size: 38px;
+      line-height: 1.15;
+      color: var(--gold);
+      text-align: center;
+      transform: rotate(-6deg);
+    }
+
+    /* 4-Step Process */
+    .steps-section {
+      text-align: center;
+      background: radial-gradient(circle at 50% 50%, rgba(223, 180, 113, 0.08), transparent 70%);
+    }
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .step-card {
+      background: rgba(25, 18, 13, 0.72);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius-md);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .step-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(223, 180, 113, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-bright);
+      position: relative;
+    }
+    .step-num {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--ink-dark);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      max-width: 170px;
+    }
+
+    /* Reviews */
+    .reviews-promo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .reviews-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .reviews-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .review-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #8B5E3C);
+      color: var(--ink-dark);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .review-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .review-stars {
+      color: var(--gold-bright);
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+    .review-text {
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .promo-card {
+      background: linear-gradient(135deg, #211710, #120C08);
+      border: 1px solid var(--gold-dim);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .promo-card img {
+      width: 140px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gold-dim);
+    }
+    .promo-kicker {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .promo-discount {
+      font-family: 'Fraunces', serif;
+      font-weight: 800;
+      font-size: 44px;
+      line-height: 1;
+      color: var(--gold-bright);
+      margin: 6px 0 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .promo-desc {
+      font-size: 13px;
+      color: var(--ink-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 40px;
+      background: #090604;
+      border-top: 1px solid var(--gold-dim);
+      padding-top: 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr auto;
+      gap: 28px;
+      align-items: center;
+      padding-bottom: 32px;
+    }
+    .footer-social {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold-dim);
+      background: var(--bg-card);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .social-pill:hover {
+      border-color: var(--gold);
+      background: var(--bg-card-hover);
+      color: var(--gold-bright);
+    }
+    .footer-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .footer-contacts strong {
+      color: var(--ink);
+    }
+    .footer-copy {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding: 16px 0 20px;
+      border-top: 1px solid rgba(223, 180, 113, 0.14);
+    }
+    .ornament-strip {
+      height: 22px;
+      width: 100%;
+      background-color: #16100B;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='22' viewBox='0 0 64 22'%3E%3Cpath d='M0 11 C8 2, 16 2, 24 11 C28 15, 36 15, 40 11 C48 2, 56 2, 64 11' fill='none' stroke='%23DFB471' stroke-width='1.5' stroke-opacity='0.65'/%3E%3Ccircle cx='32' cy='11' r='2.5' fill='%23DFB471' fill-opacity='0.75'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: center;
+      border-top: 1px solid var(--gold-dim);
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .menu-grid { grid-template-columns: repeat(3, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-script-callout { transform: none; }
+      .reviews-promo-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 20px; }
+      .features-bar { grid-template-columns: repeat(2, 1fr); }
+      .feature-item:not(:last-child)::after { display: none; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-row { grid-template-columns: repeat(2, 1fr); }
+      .reviews-cards { grid-template-columns: 1fr; }
+      .promo-card { grid-template-columns: 1fr; }
+      .promo-card img { width: 100%; height: 180px; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-emblem">
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" stroke="#DFB471" stroke-width="2"></circle>
+          <circle cx="32" cy="32" r="24" stroke="#DFB471" stroke-width="1" stroke-opacity="0.45"></circle>
+          <circle cx="32" cy="32" r="14" stroke="#F7EFE4" stroke-width="1.8"></circle>
+          <ellipse cx="32" cy="32" rx="7" ry="14" stroke="#DFB471" stroke-width="1.5"></ellipse>
+          <line x1="18" y1="32" x2="46" y2="32" stroke="#DFB471" stroke-width="1.5"></line>
+        </svg>
+        <div class="brand-wordmark">
+          GLOBAL COFFEE
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#hero" class="active" data-i18n="nav_home">Басты бет</a></li>
+        <li><a href="../global-coffee-menu/MenuCategoriesGrid.html" data-i18n="nav_menu">Мәзір</a></li>
+        <li><a href="#about" data-i18n="nav_about">Біз туралы</a></li>
+        <li><a href="../global-coffee-reviews/ReviewsFeedback.html" data-i18n="nav_reviews">Пікірлер</a></li>
+        <li><a href="#footer" data-i18n="nav_contacts">Байланыс</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Тіл таңдау">
+          <button type="button" class="lang-btn active" data-lang="kk">ҚАЗ</button>
+          <button type="button" class="lang-btn" data-lang="ru">РУС</button>
+          <button type="button" class="lang-btn" data-lang="en">ENG</button>
+        </div>
+        <a href="../global-coffee-menu/MenuCategoriesGrid.html" class="icon-btn" aria-label="Мәзірден іздеу">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path>
+          </svg>
+        </a>
+        <a href="../global-coffee-menu/MenuCategoriesGrid.html" class="btn-gold">
+          <span data-i18n="cta_order">Онлайн тапсырыс</span>
+          <span class="cart-badge" id="navCartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section with Full-Bleed Coffee Video -->
+    <section class="hero" id="hero">
+      <video class="hero-video" src="../../uploads/video5276074749963842108-1551d5.mp4" autoplay muted loop playsinline preload="auto"></video>
+      <div class="hero-scrim"></div>
+      <div class="container">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            GLOBAL
+            <span class="gold-line">COFFEE</span>
+          </h1>
+          <p class="hero-script" data-i18n="hero_script">Жай ғана кофеден артық!</p>
+          <p class="hero-desc" data-i18n="hero_desc">
+            Жайлы атмосфера, жаңа қуырылған 100% арабика және күн сайынғы тамаша көңіл-күй.
+          </p>
+          <div class="hero-cta-row">
+            <a href="../global-coffee-menu/MenuCategoriesGrid.html" class="btn-gold" data-i18n="hero_menu_btn">Кофехана мәзірі →</a>
+            <a href="https://play.google.com/store/apps/details?id=com.cascompany.clienterp" target="_blank" rel="noopener noreferrer" class="btn-outline-gold">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l.1.1 9.5-9.5v-.6L3.7 2.2l-.1.1zm12.8 12.9-3.2-3.2v-.1l3.2-3.2.1.1 3.8 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2.1-.1.1z"></path>
+              </svg>
+              <span data-i18n="hero_app_btn">Google Play · Қосымшаны жүктеу</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Column Feature Strip -->
+    <div class="container features-wrap">
+      <div class="features-bar">
+        <div class="feature-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" y1="2" x2="6" y2="4"></line><line x1="10" y1="2" x2="10" y2="4"></line><line x1="14" y1="2" x2="14" y2="4"></line>
+          </svg>
+          <span data-i18n="feat_1">Премиум кофе</span>
+        </div>
+        <div class="feature-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a4 4 0 0 0-4 4v2h8V6a4 4 0 0 0-4-4Z"></path><path d="M4 10h16l-1.5 9a2 2 0 0 1-2 1.7H7.5a2 2 0 0 1-2-1.7L4 10Z"></path>
+          </svg>
+          <span data-i18n="feat_2">Балғын десерттер</span>
+        </div>
+        <div class="feature-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"></path><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z"></path><path d="M5 18v2"></path><path d="M19 18v2"></path>
+          </svg>
+          <span data-i18n="feat_4">Жайлы атмосфера</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6-Card Menu Showcase -->
+    <section class="section" id="menu-preview">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" data-i18n="menu_title">Біздің мәзір</h2>
+            <p class="section-sub" data-i18n="menu_sub">Шабыт сыйлайтын дәм · Қонақтарымыздың сүйікті таңдауы</p>
+          </div>
+          <a href="../global-coffee-menu/MenuCategoriesGrid.html" class="btn-outline-gold" data-i18n="menu_all_btn">Толық мәзір →</a>
+        </div>
+
+        <div class="menu-grid">
+          <a href="../global-coffee-product-modal/ProductDetailModal.html" class="menu-card">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAi4CdJDdH_kJTdihKA4H_XrtxcHmrMUMetX6VClrgZiYuuK06vTxENSU0n-32_v3G3zWPc6adhfQ2dsK5sc8Mk3pRzrUOvvD-_Fq05nOnzpsHQARgDrR-op4Km6azdc80h2jFTIpEovIFLD5Aji6TnJjMspJE91KnhIOdtmPJ6hbDl_FQmt08i04gpQQQObQRNJzjWgE6NsrjFDhbfWuTeVK5dt1hnKDuizWSmhBK6cgduJOjy9g" alt="Эспрессо" class="menu-card-img" data-stitch-original-src="3debce0328f678c4===../../images/dark_espresso.jpg">
+            <div class="menu-card-body">
+              <span class="menu-card-name" data-i18n="drink_espresso">Эспрессо</span>
+              <span class="menu-card-price">850 ₸</span>
+            </div>
+          </a>
+          <a href="../global-coffee-product-modal/ProductDetailModal.html" class="menu-card">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBTmHbVXUAsmYhOr9oa_qII-KJGY1Vu47u58ouu2ynNqrObXlg_FjgpCfOvpfCJfPoZEGYdwTCmfGK8nRMcokK-cprFbuR9Ek0Qc1F_sXbAbET9ahGVUfxVXS5Ilp7q8-M1Jnr3E4RNYarpL0rc-LoNvxRsxYxsasdps89uilTJQQGNHj3rtTDWXhFcbetduDnvYOIRktT172qJROQr6Wr8IARx0je7Lf5G4mRO0tVPevd4jtVW_T6J" alt="Американо" class="menu-card-img" data-stitch-original-src="a31949fe2c3ee928===../../images/dark_americano.jpg">
+            <div class="menu-card-body">
+              <span class="menu-card-name" data-i18n="drink_americano">Американо</span>
+              <span class="menu-card-price">1 090 ₸</span>
+            </div>
+          </a>
+          <a href="../global-coffee-product-modal/ProductDetailModal.html" class="menu-card">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCDUIVVzCW5r7_UTa3I6RJN6X_Bghd6cCaXmKW0llWWo7TdYsu9dXQG7p1vzAV7JJPx98ctnFpZS5fzyGFGOokQFhY8WtsLH2vXYjZ-dZ5IcqARfybBI2NQzyGYbpMcRKzxyQw660wcpkrCSisLM4QW_12jECxaNMz1gygOOj8LyaolnLfdh1COyHO6yd8OiPDKB1RfJiN6j4ohhkZQW67QVdGwT0YcviizBCKlUkbSBdUyaA" alt="Латте" class="menu-card-img" data-stitch-original-src="f8c0094bf98fba00===../../images/dark_latte.jpg">
+            <div class="menu-card-body">
+              <span class="menu-card-name" data-i18n="drink_latte">Латте</span>
+              <span class="menu-card-price">1 190 ₸</span>
+            </div>
+          </a>
+          <a href="../global-coffee-product-modal/ProductDetailModal.html" class="menu-card">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCtKLvcsI12HKIDJfycpqXUwaFak94-_vby1_otLu5vfGmgj0Fpe_X1j3TRq8uBIMGTySsuFLoJiMjmjrtYOdUeESQSlKNgtySujnY3GeIU87FtpHec14Q8QhWBaiuV0j-KAlO78aNn9y3IInS3t3mqH99iDGso7qom-zjM412alPCmA6mIi2JfAUio_rqTQkYHaVA_Wb6CGImsiSStKB_KkJPsTrHXUI0924U-YAm4XcInRMqa4xOpkA" alt="Капучино" class="menu-card-img" data-stitch-original-src="c97d7d73adc69986===../../images/dark_cappuccino.jpg">
+            <div class="menu-card-body">
+              <span class="menu-card-name" data-i18n="drink_cappuccino">Капучино</span>
+              <span class="menu-card-price">1 290 ₸</span>
+            </div>
+          </a>
+          <a href="../global-coffee-product-modal/ProductDetailModal.html" class="menu-card">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBEfqSQQGhRI4_l2aBCrOQD8hBZRHrNB1q1HHoLrpd2L-0aYpYOrsYdhHL9lyIiJuNJBV4dDMBWhmCqP-hKd8gbId9Cfa6U294vbhbqMlk55NI-mVNEBDmnJW76urigscj84MxDxxItM5bkFSdwJZDOqdJ5OJUux88IGe_XG5xP9JerpJnPUQ_jmAWLaMVnZOtU1PNz0xSjwg91hVF2n38lqhM7jFfyxy8gcD7jm_7UytI" alt="Раф" class="menu-card-img" data-stitch-original-src="2ee2efc5abf31b0d===../../images/dark_raf.jpg">
+            <div class="menu-card-body">
+              <span class="menu-card-name" data-i18n="drink_raf">Раф</span>
+              <span class="menu-card-price">1 490 ₸</span>
+            </div>
+          </a>
+          <a href="../global-coffee-menu/MenuCategoriesGrid.html" class="menu-card">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5H-YjD4sR86nbVmDAO8dtDbYZU6x49SPWEG2UO7Qs6uRzZu-_HhxYeUsehdj95Y3toiagjMmSMtwI7AJRiCChiYajMtImhQJboSnS9m2ElmbPWO9H3pLIXaR2tyGoBYXyn5rb0UBbcavCgMXLgPd6LaXR4r6BLJD-f8vKZYtBouBc23Of63_PaJXfvcCgCqHW-GuSA7VhHf1pkdXb2ZlCP8S0K9JfpTMoANlGipZh8XrcmnF7" alt="Раф бал торты" class="menu-card-img" data-stitch-original-src="94d78e386197b667===../../images/dark_dessert.jpg">
+            <div class="menu-card-body">
+              <span class="menu-card-name" data-i18n="drink_honey_raf">Раф бал торты</span>
+              <span class="menu-card-price">1 490 ₸</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-photo-wrap">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRVK4CDEi_wHuslfhpUTTErkSX8ir8OiNaYVcz0xxn9QyZllJgg2lBYtLl2t1SRVfA__3IQ95rKDrw5_VCJ85nl4niLIm3vTZXlyhCXjoYA9498rg76N2fwrLoFF2CiSZJedYLpO6IG6V7S4GFud0LrQ3m-OyEnBguaZHKG9fBS3wVtznnQuVWQrzO-JjgK0KxE4ovrwLUiY70Qs4CMP0XnP7q7j6FiNXYLGWzrmXTTuC-deED" alt="Global Coffee интерьеры" data-stitch-original-src="bd7146c7b4216de4===../../images/dark_interior.jpg">
+        </div>
+        <div class="about-copy">
+          <h2 class="section-title" data-i18n="about_title">Біздің кофехана туралы</h2>
+          <p data-i18n="about_desc">
+            GLOBAL COFFEE — жақсы идеялар туатын, достар бас қосатын және жайлы атмосфера орнаған кеңістік.
+            Әр шыныаяқ 93°C температура мен 9 бар қысымда сүйіспеншілікпен дайындалады.
+          </p>
+          <a href="../global-coffee-menu/MenuCategoriesGrid.html" class="btn-gold" data-i18n="about_btn">Толығырақ →</a>
+        </div>
+        <div class="about-script-callout" data-i18n="about_callout">
+          Бізді біріктіретін<br>кофе
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Process -->
+    <section class="section steps-section">
+      <div class="container">
+        <h2 class="section-title" data-i18n="steps_title">Біз қалай жұмыс істейміз?</h2>
+        <p class="section-sub" data-i18n="steps_sub">Небәрі 4 қарапайым қадам</p>
+
+        <div class="steps-row">
+          <div class="step-card">
+            <div class="step-circle">
+              <span class="step-num">1</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path></svg>
+            </div>
+            <span class="step-label" data-i18n="step_1">Сусынды таңдаңыз</span>
+          </div>
+          <div class="step-card">
+            <div class="step-circle">
+              <span class="step-num">2</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+            </div>
+            <span class="step-label" data-i18n="step_2">Ыңғайлы тәсілмен төлеңіз</span>
+          </div>
+          <div class="step-card">
+            <div class="step-circle">
+              <span class="step-num">3</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
+            <span class="step-label" data-i18n="step_3">Тапсырысты күтіңіз</span>
+          </div>
+          <div class="step-card">
+            <div class="step-circle">
+              <span class="step-num">4</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+            </div>
+            <span class="step-label" data-i18n="step_4">Кофеден ләззат алыңыз!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section">
+      <div class="container reviews-promo-grid">
+        <div class="reviews-panel">
+          <div class="section-head" style="margin-bottom:0;">
+            <div>
+              <h2 class="section-title" data-i18n="reviews_title">Қонақтардың пікірлері</h2>
+              <p class="section-sub" data-i18n="reviews_sub">Сіздің пікіріңіз бізді шабыттандырады</p>
+            </div>
+            <a href="../global-coffee-reviews/ReviewsFeedback.html" class="btn-outline-gold" data-i18n="reviews_btn">Пікір қалдыру →</a>
+          </div>
+
+          <div class="reviews-cards">
+            <div class="review-card">
+              <div class="review-author">
+                <div class="review-avatar">А</div>
+                <div>
+                  <div class="review-name" data-i18n="rev_1_name">Аружан</div>
+                  <div class="review-stars">★★★★★</div>
+                </div>
+              </div>
+              <p class="review-text" data-i18n="rev_1_text">Қаладағы ең дәмді кофе! Кофехананың атмосферасы ерекше жайлы.</p>
+            </div>
+            <div class="review-card">
+              <div class="review-author">
+                <div class="review-avatar">Д</div>
+                <div>
+                  <div class="review-name" data-i18n="rev_2_name">Данияр</div>
+                  <div class="review-stars">★★★★★</div>
+                </div>
+              </div>
+              <p class="review-text" data-i18n="rev_2_text">Әрқашан дәмді әрі жылдам қызмет. Қосымша арқылы тапсырыс берген өте ыңғайлы!</p>
+            </div>
+            <div class="review-card">
+              <div class="review-author">
+                <div class="review-avatar">Ә</div>
+                <div>
+                  <div class="review-name" data-i18n="rev_3_name">Әйгерім</div>
+                  <div class="review-stars">★★★★★</div>
+                </div>
+              </div>
+              <p class="review-text" data-i18n="rev_3_text">Достармен кездесетін сүйікті орнымыз. Фильтр-кофе мен раф өте керемет.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="brand-emblem">
+          <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" stroke="#DFB471" stroke-width="2"></circle>
+            <circle cx="32" cy="32" r="14" stroke="#F7EFE4" stroke-width="1.8"></circle>
+            <ellipse cx="32" cy="32" rx="7" ry="14" stroke="#DFB471" stroke-width="1.5"></ellipse>
+          </svg>
+          <div>
+            <div class="brand-wordmark">GLOBAL COFFEE</div>
+            <div style="font-family:&#39;Great Vibes&#39;,cursive;font-size:22px;color:var(--gold);margin-top:2px;" data-i18n="hero_script">Жай ғана кофеден артық!</div>
+          </div>
+        </div>
+
+        <div class="footer-social">
+          <a href="https://www.instagram.com/global_coffee_kz?jplx=M3N1MmFwbW41MXFr" target="_blank" rel="noopener noreferrer" class="social-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            @global_coffee_kz
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.cascompany.clienterp" target="_blank" rel="noopener noreferrer" class="social-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l.1.1 9.5-9.5v-.6L3.7 2.2l-.1.1zm12.8 12.9-3.2-3.2v-.1l3.2-3.2.1.1 3.8 2.1c1.1.6 1.1 1.6 0 2.2l-3.8 2.1-.1.1z"></path>
+            </svg>
+            Google Play
+          </a>
+        </div>
+
+        <a href="../global-coffee-menu/MenuCategoriesGrid.html" class="btn-gold" data-i18n="footer_cta">Онлайн тапсырыс →</a>
+      </div>
+
+      <div class="footer-copy" data-i18n="footer_copy">
+        © 2026 Global Coffee. Барлық құқықтар қорғалған.
+      </div>
+    </div>
+    <div class="ornament-strip" aria-hidden="true"></div>
+  </footer>
+
+  <script>
+    (function syncCartBadge() {
+      var badge = document.getElementById('navCartCount');
+      if (!badge) return;
+      try {
+        var raw = localStorage.getItem('global_coffee_cart_v1');
+        var items = raw ? JSON.parse(raw) : [];
+        var count = Array.isArray(items)
+          ? items.reduce(function (sum, item) { return sum + (Number(item.qty) || 1); }, 0)
+          : 0;
+        badge.textContent = String(count);
+      } catch (e) {
+        badge.textContent = '0';
+      }
+    })();
+
+    (function initI18n() {
+      var LANG_KEY = 'global_coffee_lang_v1';
+      var DICT = {
+        kk: {
+          nav_home: 'Басты бет',
+          nav_menu: 'Мәзір',
+          nav_about: 'Біз туралы',
+          nav_reviews: 'Пікірлер',
+          nav_contacts: 'Байланыс',
+          cta_order: 'Онлайн тапсырыс',
+          hero_script: 'Жай ғана кофеден артық!',
+          hero_desc: 'Жайлы атмосфера, жаңа қуырылған 100% арабика және күн сайынғы тамаша көңіл-күй.',
+          hero_menu_btn: 'Кофехана мәзірі →',
+          hero_app_btn: 'Google Play · Қосымшаны жүктеу',
+          feat_1: 'Премиум кофе',
+          feat_2: 'Балғын десерттер',
+          feat_3: 'Тегін Wi-Fi',
+          feat_4: 'Жайлы атмосфера',
+          menu_title: 'Біздің мәзір',
+          menu_sub: 'Шабыт сыйлайтын дәм · Қонақтарымыздың сүйікті таңдауы',
+          menu_all_btn: 'Толық мәзір →',
+          drink_espresso: 'Эспрессо',
+          drink_americano: 'Американо',
+          drink_latte: 'Латте',
+          drink_cappuccino: 'Капучино',
+          drink_raf: 'Раф',
+          drink_honey_raf: 'Раф бал торты',
+          about_title: 'Біздің кофехана туралы',
+          about_desc: 'GLOBAL COFFEE — жақсы идеялар туатын, достар бас қосатын және жайлы атмосфера орнаған кеңістік. Әр шыныаяқ 93°C температура мен 9 бар қысымда сүйіспеншілікпен дайындалады.',
+          about_btn: 'Толығырақ →',
+          about_callout: 'Бізді біріктіретін<br>кофе',
+          steps_title: 'Біз қалай жұмыс істейміз?',
+          steps_sub: 'Небәрі 4 қарапайым қадам',
+          step_1: 'Сусынды таңдаңыз',
+          step_2: 'Ыңғайлы тәсілмен төлеңіз',
+          step_3: 'Тапсырысты күтіңіз',
+          step_4: 'Кофеден ләззат алыңыз!',
+          reviews_title: 'Қонақтардың пікірлері',
+          reviews_sub: 'Сіздің пікіріңіз бізді шабыттандырады',
+          reviews_btn: 'Пікір қалдыру →',
+          rev_1_name: 'Аружан',
+          rev_1_text: 'Қаладағы ең дәмді кофе! Кофехананың атмосферасы ерекше жайлы.',
+          rev_2_name: 'Данияр',
+          rev_2_text: 'Әрқашан дәмді әрі жылдам қызмет. Қосымша арқылы тапсырыс берген өте ыңғайлы!',
+          rev_3_name: 'Әйгерім',
+          rev_3_text: 'Достармен кездесетін сүйікті орнымыз. Фильтр-кофе мен раф өте керемет.',
+          footer_hours_label: 'Жұмыс уақыты',
+          footer_hours_val: 'Күн сайын: 08:00 – 23:00',
+          footer_cta: 'Онлайн тапсырыс →',
+          footer_copy: '© 2026 Global Coffee. Барлық құқықтар қорғалған.'
+        },
+        ru: {
+          nav_home: 'Главная',
+          nav_menu: 'Меню',
+          nav_about: 'О нас',
+          nav_reviews: 'Отзывы',
+          nav_contacts: 'Контакты',
+          cta_order: 'Онлайн заказ',
+          hero_script: 'Больше, чем просто кофе!',
+          hero_desc: 'Уютная атмосфера, свежеобжаренная 100% арабика и отличное настроение каждый день.',
+          hero_menu_btn: 'Меню кофейни →',
+          hero_app_btn: 'Google Play · Скачать приложение',
+          feat_1: 'Премиум кофе',
+          feat_2: 'Свежие десерты',
+          feat_3: 'Бесплатный Wi-Fi',
+          feat_4: 'Уютная атмосфера',
+          menu_title: 'Наше меню',
+          menu_sub: 'Вкус, который вдохновляет · Любимый выбор гостей',
+          menu_all_btn: 'Всё меню →',
+          drink_espresso: 'Эспрессо',
+          drink_americano: 'Американо',
+          drink_latte: 'Латте',
+          drink_cappuccino: 'Капучино',
+          drink_raf: 'Раф',
+          drink_honey_raf: 'Раф медовик',
+          about_title: 'О нашей кофейне',
+          about_desc: 'GLOBAL COFFEE — пространство, где рождаются лучшие идеи, встречаются друзья и царит уютная атмосфера. Каждая чашка готовится с любовью при 93°C и 9 бар.',
+          about_btn: 'Подробнее →',
+          about_callout: 'Кофе, который<br>объединяет',
+          steps_title: 'Как мы работаем?',
+          steps_sub: 'Всего 4 простых шага',
+          step_1: 'Выберите напиток',
+          step_2: 'Оплатите удобным способом',
+          step_3: 'Дождитесь заказа',
+          step_4: 'Наслаждайтесь кофе!',
+          reviews_title: 'Отзывы гостей',
+          reviews_sub: 'Ваши впечатления вдохновляют нас',
+          reviews_btn: 'Оставить отзыв →',
+          rev_1_name: 'Аружан',
+          rev_1_text: 'Самый вкусный кофе в городе! Атмосфера кофейни невероятно уютная.',
+          rev_2_name: 'Данияр',
+          rev_2_text: 'Всегда вкусно и быстрый сервис. Очень удобно заказывать через приложение!',
+          rev_3_name: 'Айгерим',
+          rev_3_text: 'Наше любимое место для встреч с друзьями. Фильтр-кофе и раф просто супер.',
+          footer_hours_label: 'Режим работы',
+          footer_hours_val: 'Ежедневно: 08:00 – 23:00',
+          footer_cta: 'Онлайн заказ →',
+          footer_copy: '© 2026 Global Coffee. Все права защищены.'
+        },
+        en: {
+          nav_home: 'Home',
+          nav_menu: 'Menu',
+          nav_about: 'About',
+          nav_reviews: 'Reviews',
+          nav_contacts: 'Contacts',
+          cta_order: 'Order Online',
+          hero_script: 'More than just coffee!',
+          hero_desc: 'Cozy atmosphere, freshly roasted 100% Arabica beans, and a warm mood every single day.',
+          hero_menu_btn: 'Explore Menu →',
+          hero_app_btn: 'Google Play · Get the App',
+          feat_1: 'Premium Coffee',
+          feat_2: 'Fresh Desserts',
+          feat_3: 'Free Wi-Fi',
+          feat_4: 'Cozy Atmosphere',
+          menu_title: 'Our Menu',
+          menu_sub: 'Inspiring flavor · Guest favorites',
+          menu_all_btn: 'Full Menu →',
+          drink_espresso: 'Espresso',
+          drink_americano: 'Americano',
+          drink_latte: 'Latte',
+          drink_cappuccino: 'Cappuccino',
+          drink_raf: 'Raf',
+          drink_honey_raf: 'Honey Cake Raf',
+          about_title: 'About Our Coffee House',
+          about_desc: 'GLOBAL COFFEE is a welcoming space where great ideas spark, friends gather, and every cup is brewed with care at 93°C and 9 bar pressure.',
+          about_btn: 'Learn More →',
+          about_callout: 'Coffee that<br>unites us',
+          steps_title: 'How It Works',
+          steps_sub: 'Just 4 simple steps',
+          step_1: 'Choose your drink',
+          step_2: 'Pay your way',
+          step_3: 'Wait for your order',
+          step_4: 'Enjoy your coffee!',
+          reviews_title: 'Guest Reviews',
+          reviews_sub: 'Your feedback inspires our craft',
+          reviews_btn: 'Leave a Review →',
+          rev_1_name: 'Aruzhan',
+          rev_1_text: 'Best coffee in town! The atmosphere is warm, inviting, and stylish.',
+          rev_2_name: 'Daniyar',
+          rev_2_text: 'Always delicious with fast service. Ordering via the app is super convenient!',
+          rev_3_name: 'Aigerim',
+          rev_3_text: 'Our favorite spot to meet with friends. The filter coffee and raf are amazing.',
+          footer_hours_label: 'Opening Hours',
+          footer_hours_val: 'Daily: 08:00 – 23:00',
+          footer_cta: 'Order Online →',
+          footer_copy: '© 2026 Global Coffee. All rights reserved.'
+        }
+      };
+
+      function applyLang(lang) {
+        var pack = DICT[lang] || DICT.kk;
+        document.documentElement.lang = lang === 'kk' ? 'kk' : (lang === 'ru' ? 'ru' : 'en');
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (!pack[key]) return;
+          if (key === 'about_callout') el.innerHTML = pack[key];
+          else el.textContent = pack[key];
+        });
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+        try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      }
+
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLang(btn.getAttribute('data-lang'));
+        });
+      });
+
+      var saved = 'kk';
+      try { saved = localStorage.getItem(LANG_KEY) || 'kk'; } catch (e) {}
+      applyLang(DICT[saved] ? saved : 'kk');
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "Global Coffee",
+  "description": "Dark luxury specialty coffee house storefront with trilingual menu, interactive drink customizer, order cart, and guest reviews.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
